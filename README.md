@@ -99,6 +99,8 @@ npm run lint
 
 > 不需要启动 json-server 或其他后端进程。项目内自带 Mock 适配器（`src/mock/`），请求仍完整经过 Axios 实例与拦截器。
 
+> 依赖锁文件已统一为 `registry.npmjs.org` 下载地址，并配置了 `replace-registry-host=always`，兼容本机不同的 npm 镜像设置。
+
 ## 六、建议演示顺序
 
 1. 打开首页，未登录会自动跳到登录页；输入错误密码查看提示；用 `linxia / Vue@2026` 登录。
