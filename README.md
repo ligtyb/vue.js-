@@ -174,3 +174,14 @@ campus-secondhand/
 ## 十二、AI 使用情况说明
 
 本项目的设计讨论、代码辅助编写、README 与课程设计报告的文案整理使用了 AI 工具（DeepSeek Harness）。本人负责需求理解与确认、功能验收、运行测试、课程设计报告的校对，并将在答辩前完整理解项目代码与实现原理。报告末尾附有更详细的《AI 使用情况说明》。
+
+## 十三、Git 提交说明
+
+本地仓库已按课程要求使用规范前缀提交，提交记录包含 `chore:`、`feat:`、`docs:`、`fix:` 等类型。推送到在线仓库（GitHub / Gitee 等）时执行：
+
+```bash
+git remote add origin <你的在线仓库地址>
+git push -u origin main
+```
+
+在线仓库地址需要提交前填写到课程材料的 Git 仓库地址栏。
