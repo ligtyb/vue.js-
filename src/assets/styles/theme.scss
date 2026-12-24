@@ -1,33 +1,55 @@
 /* 主题变量：浅色为默认，html.dark 切到暗色；Element Plus 暗色由 dark/css-vars.css 接管 */
 :root {
-  --app-bg: #f4f6fb;
+  --app-bg: #f3f6fd;
   --app-panel: #ffffff;
-  --app-panel-muted: #f8fafc;
-  --app-border: #e7ebf3;
-  --app-text: #1f2937;
-  --app-text-secondary: #6b7280;
-  --app-text-muted: #9ca3af;
-  --app-primary: #409eff;
-  --app-primary-soft: rgba(64, 158, 255, 0.1);
-  --app-success: #67c23a;
-  --app-warning: #e6a23c;
-  --app-danger: #f56c6c;
-  --app-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  --app-radius: 12px;
-  --app-header-height: 60px;
-  --app-sidebar-width: 220px;
-  --app-sidebar-collapsed-width: 64px;
-  --app-transition: 0.2s ease;
+  --app-panel-muted: #f7f9fe;
+  --app-border: #e6ebf5;
+  --app-text: #1b2437;
+  --app-text-secondary: #64708a;
+  --app-text-muted: #98a3b8;
+  --app-primary: #4f6ef7;
+  --app-primary-strong: #3d59d8;
+  --app-primary-soft: rgba(79, 110, 247, 0.12);
+  --app-accent: #22c1c3;
+  --app-success: #22c55e;
+  --app-warning: #f59e0b;
+  --app-danger: #ef4444;
+  --app-shadow: 0 12px 32px rgba(30, 41, 59, 0.07);
+  --app-shadow-hover: 0 18px 40px rgba(30, 41, 59, 0.12);
+  --app-radius: 16px;
+  --app-radius-md: 12px;
+  --app-header-height: 64px;
+  --app-sidebar-width: 224px;
+  --app-sidebar-collapsed-width: 68px;
+  --app-transition: 0.22s ease;
+  --app-bg-image:
+    radial-gradient(1000px 520px at 88% -12%, rgba(79, 110, 247, 0.13), transparent 62%),
+    radial-gradient(760px 460px at -8% 18%, rgba(34, 193, 195, 0.1), transparent 58%);
+
+  /* Element Plus 主色统一成品牌靛蓝 */
+  --el-color-primary: #4f6ef7;
+  --el-color-primary-light-3: #7b93fa;
+  --el-color-primary-light-5: #a5b4fc;
+  --el-color-primary-light-7: #cfd7fe;
+  --el-color-primary-light-8: #e0e5ff;
+  --el-color-primary-light-9: #f0f3ff;
+  --el-color-primary-dark-2: #3d59d8;
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
 }
 
 html.dark {
-  --app-bg: #0f172a;
-  --app-panel: #1e293b;
-  --app-panel-muted: #172033;
-  --app-border: #2b3950;
-  --app-text: #e2e8f0;
-  --app-text-secondary: #a8b3c5;
-  --app-text-muted: #7c8aa0;
-  --app-primary-soft: rgba(64, 158, 255, 0.16);
-  --app-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --app-bg: #0b1324;
+  --app-panel: #131e33;
+  --app-panel-muted: #0f182b;
+  --app-border: #24324c;
+  --app-text: #e6ecf8;
+  --app-text-secondary: #a6b3c9;
+  --app-text-muted: #7c8aa4;
+  --app-primary-soft: rgba(99, 125, 255, 0.18);
+  --app-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --app-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.45);
+  --app-bg-image:
+    radial-gradient(1000px 520px at 88% -12%, rgba(79, 110, 247, 0.2), transparent 62%),
+    radial-gradient(760px 460px at -8% 18%, rgba(34, 193, 195, 0.12), transparent 58%);
 }

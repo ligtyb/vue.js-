@@ -285,7 +285,7 @@ const {
 .list-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .filter-select {
@@ -297,9 +297,10 @@ const {
 }
 
 .list-toolbar {
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--app-panel-muted);
-  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
 }
 
 .item-table {

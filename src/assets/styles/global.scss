@@ -1,5 +1,6 @@
 @use './variables.scss' as *;
 @use './element.scss';
+@use './layout.scss';
 
 * {
   box-sizing: border-box;
@@ -18,6 +19,8 @@ html {
 body {
   margin: 0;
   background: var(--app-bg);
+  background-image: var(--app-bg-image);
+  background-attachment: fixed;
   color: var(--app-text);
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
@@ -56,23 +59,50 @@ a {
 }
 
 .page-title {
-  font-size: 18px;
-  font-weight: 600;
+  position: relative;
+  padding-left: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
   color: var(--app-text);
 }
 
+.page-title::before {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 4px;
+  content: '';
+  background: linear-gradient(180deg, var(--app-primary), var(--app-accent));
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(79, 110, 247, 0.45);
+}
+
 .page-subtitle {
-  margin-top: 4px;
+  padding-left: 14px;
+  margin-top: 5px;
   font-size: 13px;
   color: var(--app-text-secondary);
 }
 
 .panel {
-  padding: 16px;
+  padding: 20px;
   background: var(--app-panel);
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius);
   box-shadow: var(--app-shadow);
+}
+
+.search-bar {
+  padding: 12px 14px;
+  background: var(--app-panel-muted);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+}
+
+.search-bar .search-input .el-input__wrapper {
+  background: var(--app-panel);
 }
 
 .muted {
@@ -132,9 +162,10 @@ a {
   width: 48px;
   height: 48px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--app-panel-muted);
   border: 1px solid var(--app-border);
+  box-shadow: 0 4px 10px rgba(30, 41, 59, 0.06);
 }
 
 .item-cell__cover img {
@@ -153,6 +184,7 @@ a {
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 14px;
+  font-weight: 600;
   color: var(--app-text);
 }
 

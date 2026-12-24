@@ -119,53 +119,112 @@ async function handleLogin() {
 
 <style scoped>
 .login-page {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   min-height: 100vh;
   padding: 32px 20px;
   background:
-    radial-gradient(circle at 12% 18%, rgba(64, 158, 255, 0.16), transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(54, 207, 201, 0.16), transparent 40%),
+    radial-gradient(circle at 12% 18%, rgba(79, 110, 247, 0.2), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(34, 193, 195, 0.18), transparent 40%),
     var(--app-bg);
 }
 
+.login-page::before,
+.login-page::after {
+  position: absolute;
+  content: '';
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-page::before {
+  top: -150px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(79, 110, 247, 0.2), transparent 68%);
+}
+
+.login-page::after {
+  right: -140px;
+  bottom: -160px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(34, 193, 195, 0.18), transparent 68%);
+}
+
 .login-shell {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  width: min(920px, 100%);
+  width: min(940px, 100%);
   overflow: hidden;
   background: var(--app-panel);
-  border: 1px solid var(--app-border);
-  border-radius: 18px;
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(30, 41, 59, 0.16);
 }
 
 .login-hero {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 48px 44px;
+  padding: 52px 46px;
   color: #fff;
-  background: linear-gradient(150deg, #2f6fed 0%, #409eff 48%, #36cfc9 100%);
+  background: linear-gradient(150deg, #3d56e8 0%, #4f8dfd 48%, #2fd3c5 100%);
+}
+
+.login-hero::before {
+  position: absolute;
+  top: -90px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  content: '';
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.login-hero::after {
+  position: absolute;
+  bottom: -70px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  content: '';
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 50%;
+}
+
+.login-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-badge {
   align-self: flex-start;
-  padding: 4px 10px;
+  padding: 5px 12px;
   font-size: 12px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
+  backdrop-filter: blur(6px);
 }
 
 .login-hero h1 {
-  margin-top: 18px;
-  font-size: 32px;
-  letter-spacing: 2px;
+  margin-top: 20px;
+  font-size: 34px;
+  letter-spacing: 3px;
 }
 
 .hero-desc {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 14px;
   line-height: 1.7;
   opacity: 0.92;
@@ -183,11 +242,13 @@ async function handleLogin() {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 44px 40px;
+  padding: 48px 44px;
 }
 
 .login-card h2 {
-  font-size: 22px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
   color: var(--app-text);
 }
 
@@ -200,7 +261,10 @@ async function handleLogin() {
 
 .login-btn {
   width: 100%;
-  margin-top: 6px;
+  height: 46px;
+  margin-top: 8px;
+  font-size: 15px;
+  border-radius: 12px;
 }
 
 .demo-tip {
@@ -218,20 +282,27 @@ async function handleLogin() {
 .demo-account {
   display: block;
   width: 100%;
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
   font-size: 12px;
   color: var(--app-text);
   text-align: left;
   cursor: pointer;
   background: var(--app-panel-muted);
   border: 1px solid var(--app-border);
-  border-radius: 8px;
-  transition: border-color 0.15s ease;
+  border-radius: 10px;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .demo-account:hover {
   border-color: var(--app-primary);
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+  transform: translateX(3px);
 }
 
 .demo-note {

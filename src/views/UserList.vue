@@ -161,6 +161,6 @@ onMounted(fetchUsers)
 .list-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 </style>

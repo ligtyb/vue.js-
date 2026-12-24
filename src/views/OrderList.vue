@@ -255,7 +255,7 @@ onActivated(async () => {
 .list-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .status-select {
@@ -266,6 +266,10 @@ onActivated(async () => {
   font-size: 12px;
   color: var(--app-text-secondary);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.order-table :deep(.el-table__cell) {
+  padding: 6px 0;
 }
 
 .status-cell {

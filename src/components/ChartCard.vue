@@ -61,11 +61,9 @@ function themeOption(baseOption) {
         lineStyle: { ...(item.axisLine?.lineStyle || {}), color: p.axis }
       }
       item.nameTextStyle = { ...(item.nameTextStyle || {}), color: p.subText }
-      if (item.splitLine) {
-        item.splitLine = {
-          ...item.splitLine,
-          lineStyle: { ...(item.splitLine.lineStyle || {}), color: p.split }
-        }
+      item.splitLine = {
+        ...(item.splitLine || {}),
+        lineStyle: { ...(item.splitLine?.lineStyle || {}), color: p.split }
       }
     })
   }
@@ -132,6 +130,13 @@ onBeforeUnmount(() => {
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius);
   box-shadow: var(--app-shadow);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.chart-card:hover {
+  box-shadow: var(--app-shadow-hover);
 }
 
 .chart-head {
@@ -142,9 +147,20 @@ onBeforeUnmount(() => {
 }
 
 .chart-title {
-  font-size: 15px;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--app-text);
+}
+
+.chart-title::before {
+  width: 4px;
+  height: 16px;
+  content: '';
+  background: linear-gradient(180deg, var(--app-primary), var(--app-accent));
+  border-radius: 999px;
 }
 
 .chart-body {

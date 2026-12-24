@@ -160,23 +160,23 @@ const menus = computed(() => {
 const chartPalette = computed(() => {
   if (appStore.isDark) {
     return {
-      text: '#e2e8f0',
-      subText: '#a8b3c5',
-      axis: '#64748b',
+      text: '#e6ecf8',
+      subText: '#a6b3c9',
+      axis: '#7c8aa4',
       split: 'rgba(148, 163, 184, 0.18)',
-      tooltipBg: '#1e293b',
-      tooltipBorder: '#334155',
-      series: ['#409eff', '#36cfc9', '#67c23a', '#e6a23c', '#f56c6c', '#9254de']
+      tooltipBg: '#131e33',
+      tooltipBorder: '#24324c',
+      series: ['#4f6ef7', '#22c1c3', '#34d399', '#f59e0b', '#f472b6', '#8b5cf6']
     }
   }
   return {
-    text: '#1f2937',
-    subText: '#6b7280',
-    axis: '#c0c4cc',
+    text: '#1b2437',
+    subText: '#64708a',
+    axis: '#c2cbe0',
     split: 'rgba(148, 163, 184, 0.25)',
     tooltipBg: '#ffffff',
-    tooltipBorder: '#e5e9f2',
-    series: ['#409eff', '#36cfc9', '#67c23a', '#e6a23c', '#f56c6c', '#9254de']
+    tooltipBorder: '#e6ebf5',
+    series: ['#4f6ef7', '#22c1c3', '#34d399', '#f59e0b', '#f472b6', '#8b5cf6']
   }
 })
 provide('chartPalette', chartPalette)
@@ -217,174 +217,3 @@ async function handleCommand(command) {
   }
 }
 </script>
-
-<style scoped>
-.admin-layout {
-  min-height: 100vh;
-}
-
-.sidebar {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  width: var(--app-sidebar-width);
-  overflow: hidden;
-  background: var(--app-panel);
-  border-right: 1px solid var(--app-border);
-  transition: width var(--app-transition);
-}
-
-.sidebar.is-collapsed {
-  width: var(--app-sidebar-collapsed-width);
-}
-
-.brand {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
-  height: var(--app-header-height);
-  padding: 0 16px;
-  overflow: hidden;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--app-border);
-}
-
-.brand-mark {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #409eff, #36cfc9);
-  border-radius: 10px;
-}
-
-.brand-name {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: var(--app-text);
-}
-
-.side-menu {
-  flex: 1;
-  padding: 10px 8px;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-.side-menu .el-menu-item {
-  height: 44px;
-  margin-bottom: 4px;
-  border-radius: 10px;
-}
-
-.side-menu .el-menu-item.is-active {
-  font-weight: 600;
-  color: var(--app-primary);
-  background: var(--app-primary-soft);
-}
-
-.sidebar-footer {
-  flex: none;
-  padding: 12px 16px;
-  overflow: hidden;
-  font-size: 12px;
-  color: var(--app-text-muted);
-  white-space: nowrap;
-  border-top: 1px solid var(--app-border);
-}
-
-.layout-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 100vh;
-  transition: margin-left var(--app-transition);
-}
-
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 15;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: var(--app-header-height);
-  padding: 0 20px;
-  background: var(--app-panel);
-  border-bottom: 1px solid var(--app-border);
-}
-
-.topbar-left,
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.topbar-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--app-text);
-  white-space: nowrap;
-}
-
-.role-tag {
-  flex: none;
-}
-
-.icon-btn {
-  color: var(--app-text-secondary);
-}
-
-.user-entry {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  cursor: pointer;
-  border-radius: 10px;
-  outline: none;
-}
-
-.user-entry:hover {
-  background: var(--app-panel-muted);
-}
-
-.user-avatar {
-  font-size: 13px;
-  color: #fff;
-  background: var(--app-primary);
-}
-
-.user-name {
-  max-width: 110px;
-  overflow: hidden;
-  font-size: 13px;
-  color: var(--app-text);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.content {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 20px 28px;
-}
-
-.content-top {
-  margin-bottom: 12px;
-}
-</style>

@@ -142,15 +142,15 @@ onActivated(async () => {
   overflow: hidden;
   background: var(--app-panel);
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: 16px;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
 
 .favorite-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--app-shadow);
+  transform: translateY(-4px);
+  box-shadow: var(--app-shadow-hover);
 }
 
 .favorite-cover {
@@ -161,6 +161,15 @@ onActivated(async () => {
   background: var(--app-panel-muted);
 }
 
+.favorite-cover::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(180deg, transparent 55%, rgba(15, 23, 42, 0.28));
+  opacity: 0.6;
+}
+
 .favorite-image {
   width: 100%;
   height: 100%;
@@ -168,6 +177,7 @@ onActivated(async () => {
 
 .favorite-status {
   position: absolute;
+  z-index: 1;
   top: 8px;
   right: 8px;
 }

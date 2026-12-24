@@ -1,5 +1,10 @@
 <template>
-  <div class="stat-card" :class="{ 'is-clickable': clickable }" @click="handleClick">
+  <div
+    class="stat-card"
+    :class="{ 'is-clickable': clickable }"
+    :style="{ '--stat-color': color }"
+    @click="handleClick"
+  >
     <div class="stat-icon" :style="{ color, background: `${color}1f` }">
       <el-icon :size="22"><component :is="icon" /></el-icon>
     </div>
@@ -31,17 +36,37 @@ function handleClick() {
 
 <style scoped>
 .stat-card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 18px 20px;
+  padding: 20px 22px;
+  overflow: hidden;
   background: var(--app-panel);
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius);
   box-shadow: var(--app-shadow);
   transition:
-    transform 0.18s ease,
-    border-color 0.18s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.stat-card::after {
+  position: absolute;
+  top: -48px;
+  right: -38px;
+  width: 160px;
+  height: 160px;
+  pointer-events: none;
+  content: '';
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--stat-color) 22%, transparent),
+    transparent 70%
+  );
+  border-radius: 50%;
+  opacity: 0.75;
 }
 
 .stat-card.is-clickable {
@@ -49,8 +74,9 @@ function handleClick() {
 }
 
 .stat-card.is-clickable:hover {
-  transform: translateY(-2px);
-  border-color: var(--app-primary);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--stat-color) 42%, var(--app-border));
+  box-shadow: var(--app-shadow-hover);
 }
 
 .stat-icon {
@@ -58,12 +84,16 @@ function handleClick() {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--stat-color) 22%, transparent);
 }
 
 .stat-body {
+  position: relative;
+  z-index: 1;
   min-width: 0;
 }
 
@@ -74,8 +104,8 @@ function handleClick() {
 
 .stat-value {
   margin-top: 2px;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 27px;
+  font-weight: 700;
   color: var(--app-text);
   line-height: 1.2;
 }

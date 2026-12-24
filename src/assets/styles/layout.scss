@@ -1,0 +1,187 @@
+/* 后台框架布局样式（从 AdminLayout.vue 抽出，便于统一样式与美化） */
+.admin-layout {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: var(--app-sidebar-width);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--app-panel) 0%, var(--app-panel-muted) 100%);
+  border-right: 1px solid var(--app-border);
+  box-shadow: 6px 0 26px rgba(30, 41, 59, 0.04);
+  transition: width var(--app-transition);
+}
+
+.sidebar.is-collapsed {
+  width: var(--app-sidebar-collapsed-width);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 11px;
+  height: var(--app-header-height);
+  padding: 0 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.brand-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #4f6ef7, #38bdf8 55%, #34d399);
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(79, 110, 247, 0.35);
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--app-text);
+}
+
+.side-menu {
+  flex: 1;
+  padding: 14px 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.side-menu .el-menu-item {
+  height: 46px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  border-radius: 12px;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.side-menu .el-menu-item:hover {
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+}
+
+.side-menu .el-menu-item.is-active {
+  font-weight: 700;
+  color: var(--app-primary);
+  background: linear-gradient(90deg, rgba(79, 110, 247, 0.18), rgba(79, 110, 247, 0.05));
+  box-shadow: inset 3px 0 0 var(--app-primary);
+}
+
+.sidebar-footer {
+  flex: none;
+  padding: 14px 18px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+  border-top: 1px solid var(--app-border);
+}
+
+.layout-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  transition: margin-left var(--app-transition);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--app-header-height);
+  padding: 0 22px;
+  background: color-mix(in srgb, var(--app-panel) 86%, transparent);
+  border-bottom: 1px solid var(--app-border);
+  box-shadow: 0 6px 22px rgba(30, 41, 59, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--app-text);
+  white-space: nowrap;
+}
+
+.role-tag {
+  flex: none;
+}
+
+.icon-btn {
+  color: var(--app-text-secondary);
+}
+
+.user-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: none;
+  transition: background-color 0.18s ease;
+}
+
+.user-entry:hover {
+  background: var(--app-panel-muted);
+}
+
+.user-avatar {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #4f6ef7, #22c1c3);
+}
+
+.user-name {
+  max-width: 110px;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--app-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 24px 32px;
+}
+
+.content-top {
+  margin-bottom: 14px;
+}
