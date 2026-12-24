@@ -47,7 +47,8 @@ function notifyGlobalError() {
   ElMessage.error('操作出现异常，请稍后重试')
 }
 
-app.config.errorHandler = () => {
+app.config.errorHandler = (err) => {
+  if (import.meta.env.DEV) console.error(err)
   notifyGlobalError()
 }
 window.addEventListener('error', (event) => {
@@ -55,9 +56,11 @@ window.addEventListener('error', (event) => {
   if (event?.target && event.target !== window) return
   // 图表容器尺寸变化时浏览器会抛出该良性提示，不应打扰用户
   if (String(event?.message || '').includes('ResizeObserver loop')) return
+  if (import.meta.env.DEV) console.error(event.error || event.message)
   notifyGlobalError()
 })
-window.addEventListener('unhandledrejection', () => {
+window.addEventListener('unhandledrejection', (event) => {
+  if (import.meta.env.DEV) console.error(event.reason)
   notifyGlobalError()
 })
 

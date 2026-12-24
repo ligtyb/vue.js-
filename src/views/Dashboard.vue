@@ -92,6 +92,8 @@ import ChartCard from '@/components/ChartCard.vue'
 import { getOverview } from '@/api/stats'
 import { formatPrice } from '@/utils/format'
 
+defineOptions({ name: 'Dashboard' })
+
 const router = useRouter()
 const palette = inject('chartPalette', null)
 const loading = ref(true)
