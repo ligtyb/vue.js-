@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="服饰鞋包">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c1d95"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bg)"/>
+  <circle cx="252" cy="46" r="78" fill="#ffffff" opacity="0.10"/>
+  <circle cx="58" cy="206" r="86" fill="#ffffff" opacity="0.08"/>
+  <rect x="74" y="72" width="172" height="104" rx="16" fill="#ffffff" opacity="0.16"/>
+  <rect x="94" y="92" width="132" height="64" rx="8" fill="#ffffff" opacity="0.22"/>
+  <path d="M128 156 L128 172 L176 172 L176 156" fill="none" stroke="#ffffff" stroke-width="7" opacity="0.5" stroke-linejoin="round"/>
+  <text x="160" y="216" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="19" letter-spacing="2" fill="#ffffff" opacity="0.92">服饰鞋包</text>
+</svg>
